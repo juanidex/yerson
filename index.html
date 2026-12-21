@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi portafolio de videos</title>
+<style>
+  body{margin:0;background:#f2f2f0;color:#161616;font-family:"Helvetica Neue",Arial,sans-serif;text-align:center}
+  h1{font-family:Impact,"Arial Narrow",sans-serif;font-size:clamp(2rem,7vw,3.2rem);margin:32px 16px 0}
+  p{margin:4px 16px}
+  nav,.flechas{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:20px}
+  button{font:inherit;background:none;border:0;border-bottom:2px solid transparent;padding:8px;cursor:pointer}
+  button[aria-pressed=true]{border-color:#161616}
+  .flechas button{background:#c9c9c6;padding:10px 22px}
+  video{width:min(92%,800px);aspect-ratio:16/9;background:#000}
+</style>
+</head>
+<body>
+<h1>PROMOCION 2026</h1>
+<p>Director y creador de videos</p>
+<nav id="menu"></nav>
+<video id="video" controls playsinline></video>
+<p id="titulo"></p>
+<div class="flechas">
+  <button id="antes" aria-label="Video anterior">&#8249;</button>
+  <button id="despues" aria-label="Video siguiente">&#8250;</button>
+</div>
+<p>Contacto: correo@ejemplo.com</p>
+<script>
+// Cambia aquí los títulos y nombres de tus archivos de video
+const videos = [
+  { titulo: "YERSON",  archivo: "cojudo XD.mp4" }
+];
+const $ = id => document.getElementById(id);
+let actual = 0;
+const botones = videos.map((v, i) => {
+  const b = document.createElement("button");
+  b.textContent = v.titulo;
+  b.onclick = () => mostrar(i);
+  $("menu").appendChild(b);
+  return b;
+});
+function mostrar(i){
+  actual = (i + videos.length) % videos.length;
+  $("video").src = videos[actual].archivo;
+  $("titulo").textContent = videos[actual].titulo;
+  botones.forEach((b, n) => b.setAttribute("aria-pressed", n === actual));
+}
+$("antes").onclick = () => mostrar(actual - 1);
+$("despues").onclick = () => mostrar(actual + 1);
+mostrar(0);
+</script>
+</body>
+</html>
